@@ -1,0 +1,314 @@
+<!-- HTML Belgesinin Türünü Belirler -->
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <!-- Karakter seti ve ekran genişliği için ayarlar -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Fonts - Work Sans fontu yükleniyor -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS dosyası -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Projeye ait özel CSS -->
+    <link rel="stylesheet" href="index-style.css">
+
+    <!-- Chart.js ve Bootstrap Icons -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    
+    <!-- Sayfa başlığı -->
+    <link rel="icon" type="image/png" href="image/hmlogo.png">
+    <title>Ana Sayfa - HomeFinance</title>
+</head>
+<body>
+
+<!-- NAVBAR BAŞLANGICI -->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #1A5276;">
+  <div class="container-fluid">
+    <!-- Logo -->
+    <a class="navbar-brand" href="index.html">
+      <img src="image/hmlogo_1.png" alt="HomeFinance Logo" style="height: 75px;">
+    </a>
+    <!-- Mobil görünüm için menü düğmesi -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarToggleExternalContent" aria-controls="navbarToggleExternalContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <!-- Menü bağlantıları -->
+    <div class="collapse navbar-collapse" id="navbarToggleExternalContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item active"><a class="nav-link" href="index.html">ANA SAYFA</a></li>
+        <li class="nav-item"><a class="nav-link" href="gg.html">GELİR/GİDER</a></li>
+        <li class="nav-item"><a class="nav-link" href="rapor.html">RAPORLAR</a></li>
+        <li class="nav-item"><a class="nav-link" href="settings.html">AYARLAR</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<!-- NAVBAR BİTİŞİ -->
+
+<!-- TOPLAM BAKİYE GÖSTERİMİ -->
+<div class="card text-center" style="width: 40%; margin: auto; margin-top: 10px;">
+    <div class="card-header">TOPLAM BAKİYE</div>
+    <div class="card-body">
+      <p class="card-text-gg" id="toplamBakiye"> </p>
+    </div>
+</div>
+
+<!-- DÖVİZ KURLARI -->
+<div class="text-center mt-2" style="color: #1A5276; font-weight: 500;">
+  <i class="bi bi-currency-dollar"></i> <span id="usd-try">Yükleniyor...</span> TRY |
+  <i class="bi bi-currency-euro"></i> <span id="eur-try">Yükleniyor...</span> TRY
+</div>
+
+<!-- GELİR VE GİDER KARTLARI -->
+<div class="row" style="width:80%; margin: auto; margin-top: 20px;">
+    <!-- GELİR KARTI -->
+    <div class="col-sm-6 mb-3 mb-sm-0">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Gelir</h5>
+          <p id="toplamGelir" class="card-text-gg"></p>
+          <!-- Detay açılır buton -->
+          <a class="btn btn-primary" data-bs-toggle="collapse" href="#gelirDetay" role="button" aria-expanded="false" aria-controls="gelirDetay">
+            Detay
+          </a>
+          <!-- Açılır liste -->
+          <div class="collapse mt-3" id="gelirDetay">
+            <ul class="list-group list-group-flush"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GİDER KARTI -->
+    <div class="col-sm-6">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Gider</h5>
+          <p id="toplamGider" class="card-text-gg"></p>
+          <!-- Detay açılır buton -->
+          <a class="btn btn-primary" data-bs-toggle="collapse" href="#giderDetay" role="button" aria-expanded="false" aria-controls="giderDetay">
+            Detay
+          </a>
+          <!-- Açılır liste -->
+          <div class="collapse mt-3" id="giderDetay">
+            <ul class="list-group list-group-flush"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+
+<!-- SON HAREKETLER TABLOSU -->
+<div class="card" style="width: 80%; margin: auto; margin-top: 50px;"> 
+    <div class="card-body">
+        <h5 class="card-title">SON HAREKETLER</h5>
+        <div class="card-text table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">TARİH</th>
+                <th scope="col">TÜR</th>
+                <th scope="col">KATEGORİLER</th>
+                <th scope="col">TUTAR</th>
+                <th scope="col">AÇIKLAMA</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Hareket satırları JS ile eklenecek -->
+            </tbody>
+          </table>
+        </div>
+    </div>
+</div>
+
+<!-- GRAFİK GÖSTERİMİ -->
+<h3 style="text-align: center; margin-top: 30px;">Harcama Dağılımı</h3>
+<div style="width: 40%; margin: auto;">
+  <canvas id="harcamaGrafik"></canvas>
+</div>
+
+<!-- SAYFA ALTLIĞI -->
+<footer class="footer mt-5 py-3 text-center"> 
+  <div class="container"> 
+    <p class="mb-0">&copy; <span id="copyYear">2025</span> HomeFinance. Tüm hakları saklıdır.</p> 
+  </div> 
+</footer>
+
+<!-- Gerekli JavaScript dosyaları -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Harcama dağılım grafiği verisi çekilir
+  fetch('http://localhost:5500/api/getHarcamaGrafik')
+    .then(response => response.json())
+    .then(data => {
+      const labels = data.map(item => item.category);
+      const amounts = data.map(item => item.toplamTutar);
+
+      const ctx = document.getElementById('harcamaGrafik').getContext('2d');
+      const harcamaGrafik = new Chart(ctx, {
+        type: 'pie',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Harcama Dağılımı',
+            data: amounts,
+            backgroundColor: [
+              '#4CAF50', '#2196F3', '#FF9800', '#9C27B0', '#F44336',
+              '#00BCD4', '#CDDC39', '#FFEB3B', '#E91E63', '#795548'
+            ],
+            borderColor: '#fff',
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { position: 'bottom' },
+            title: { display: false }
+          }
+        }
+      });
+    })
+    .catch(error => console.error('Harcama grafiği alınamadı:', error));
+
+  // Kur bilgileri çekilir
+  fetch('https://api.frankfurter.app/latest?from=USD&to=TRY')
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById('usd-try').textContent = data.rates.TRY.toFixed(2);
+    })
+    .catch(err => {
+      document.getElementById('usd-try').textContent = "Veri alınamadı";
+      console.error(err);
+    });
+
+  fetch('https://api.frankfurter.app/latest?from=EUR&to=TRY')
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById('eur-try').textContent = data.rates.TRY.toFixed(2);
+    })
+    .catch(err => {
+      document.getElementById('eur-try').textContent = "Veri alınamadı";
+      console.error(err);
+    });
+
+  // Toplam bakiye verisi
+  fetch('http://localhost:5500/api/getBalance')
+    .then(response => response.json())
+    .then(data => {
+      const bakiyeEl = document.getElementById('toplamBakiye');
+      bakiyeEl.innerText = data.balance + " TL";
+      bakiyeEl.classList.add(data.balance < 0 ? 'amount-expense' : 'amount-income');
+    })
+    .catch(error => {
+      console.error('Bakiye çekilemedi:', error);
+    });
+
+  // Toplam gelir
+  fetch('http://localhost:5500/api/getGelir')
+    .then(response => response.json())
+    .then(data => {
+      const el = document.getElementById('toplamGelir');
+      el.innerText = data.gelir + " TL";
+      el.classList.add('amount-income');
+    })
+    .catch(error => {
+      console.error('Gelir çekilemedi:', error);
+    });
+
+  // Toplam gider
+  fetch('http://localhost:5500/api/getGider')
+    .then(response => response.json())
+    .then(data => {
+      const el = document.getElementById('toplamGider');
+      el.innerText = data.gider + " TL";
+      el.classList.add('amount-expense');
+    })
+    .catch(error => {
+      console.error('Gider çekilemedi:', error);
+    });
+
+  // Gelir detayları
+  fetch('http://localhost:5500/api/getGelirDetay')
+    .then(response => response.json())
+    .then(data => {
+      const gelirList = document.querySelector('#gelirDetay ul');
+      gelirList.innerHTML = '';
+      if (data.length === 0) {
+        gelirList.innerHTML = '<li class="list-group-item empty-state">Henüz gelir eklenmedi</li>';
+        return;
+      }
+      data.forEach(item => {
+        const li = document.createElement('li');
+        li.className = 'list-group-item';
+        li.innerHTML = `${item.category}: <span class="amount-income">${item.amount} TL</span>`;
+        gelirList.appendChild(li);
+      });
+    })
+    .catch(error => console.error('Gelir detay alınamadı:', error));
+
+  // Gider detayları
+  fetch('http://localhost:5500/api/getGiderDetay')
+    .then(response => response.json())
+    .then(data => {
+      const giderList = document.querySelector('#giderDetay ul');
+      giderList.innerHTML = '';
+      if (data.length === 0) {
+        giderList.innerHTML = '<li class="list-group-item empty-state">Henüz gider eklenmedi</li>';
+        return;
+      }
+      data.forEach(item => {
+        const li = document.createElement('li');
+        li.className = 'list-group-item';
+        li.innerHTML = `${item.category}: <span class="amount-expense">${item.amount} TL</span>`;
+        giderList.appendChild(li);
+      });
+    })
+    .catch(error => console.error('Gider detay alınamadı:', error));
+
+  // Son hareketler
+  fetch('http://localhost:5500/api/getSonHareketler')
+    .then(response => response.json())
+    .then(data => {
+      const tbody = document.querySelector('.table tbody');
+      tbody.innerHTML = '';
+      if (data.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="empty-state">Henüz işlem eklenmedi</td></tr>';
+        return;
+      }
+      data.forEach(item => {
+        const tr = document.createElement('tr');
+        const tarih = new Date(item.date).toLocaleDateString('tr-TR');
+        const tutarClass = item.type === 'Gider' ? 'amount-expense' : 'amount-income';
+        tr.innerHTML = `
+          <td>${tarih}</td>
+          <td>${item.type}</td>
+          <td>${item.category}</td>
+          <td class="${tutarClass}">${item.type === 'Gider' ? '-' : ''}${item.amount} TL</td>
+          <td>${item.description}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    })
+    .catch(error => console.error('Son hareketler alınamadı:', error));
+
+</script>
+<script>
+  // Ayarlar sayfasında seçilen temayı bu sayfada da uygular.
+  // Bu sayfada tema değiştirme kontrolü (switch) olmadığı için sadece uyguluyoruz.
+  const currentTheme = localStorage.getItem('theme') || 'light';
+  document.documentElement.setAttribute('data-theme', currentTheme);
+
+  // Footer'daki telif yılını otomatik güncel tutar
+  const copyYearEl = document.getElementById('copyYear');
+  if (copyYearEl) copyYearEl.textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

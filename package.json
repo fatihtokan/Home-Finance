@@ -1,0 +1,20 @@
+{
+  "name": "home-finance",
+  "version": "1.0.0",
+  "description": "Basit bir ev ici gelir-gider takip uygulamasi. Node.js, Express ve MSSQL kullanilarak gelistirilmistir.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["nodejs", "express", "mssql", "finance-tracker"],
+  "author": "Fatih Tokan",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "mssql": "^11.0.1"
+  }
+}

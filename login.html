@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="image/hmlogo.png">
+    <title>Giriş Yap - HomeFinance</title>
+    
+    <!-- Google Fonts bağlantısı (Work Sans fontu) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <!-- Harici CSS dosyasını sayfaya dahil ediyor -->
+    <link rel="stylesheet" href="style.css">
+</head> 
+<body>
+
+    <!-- Kullanıcı giriş arayüzü -->
+    <div class="login">
+        <!-- Logo için buton (Tıklanınca giriş sayfasına yönlendirme yapar) -->
+        <button type="button" style="background-color: transparent; border: 0px;">
+            <a href="login.html">
+                <img src="image/hmlogo_1.png" alt="Logo" width="400px">     
+            </a>
+        </button>
+
+        <!-- Kullanıcı giriş formu -->
+        <form id="loginForm">
+            <input type="text" id="usernameOrEmail" placeholder="Kullanıcı Adı Yada E-mail Girin" required>  
+            <input type="password" id="password" placeholder="Parola Giriniz" required>
+            
+            <!-- Şifre sıfırlama sayfasına yönlendiren bağlantı -->
+            <a href="passwordreset.html" style="display: block; padding: 5px; color:#2D3436; text-decoration: none;">Şifremi Unuttum</a>
+            
+            <!-- Giriş yap butonu -->
+            <button type="submit" class="button-l">GİRİŞ YAP</button>
+            
+            <!-- Üye olma sayfasına yönlendiren buton -->
+            <a href="signup.html">
+                <button type="button" class="button-l">Üye Ol</button>
+            </a>    
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Sayfa yüklendiğinde çalışacak fonksiyon
+            const form = document.getElementById("loginForm");
+
+            if (!form) {
+                alert("Form bulunamadı. Lütfen form id'sini kontrol edin.");
+                return;
+            }
+
+            // Form gönderildiğinde çalışacak olay
+            form.addEventListener("submit", async function(event) {
+                event.preventDefault(); // Sayfanın yenilenmesini engeller
+
+                // Kullanıcı adı ve şifre alanlarını seçme
+                const usernameInput = document.getElementById("usernameOrEmail");
+                const passwordInput = document.getElementById("password");
+
+                if (!usernameInput || !passwordInput) {
+                    alert("Input alanları bulunamadı.");
+                    return;
+                }
+
+                // Kullanıcıdan alınan giriş bilgileri
+                const usernameOrEmail = usernameInput.value.trim();
+                const password = passwordInput.value.trim();
+
+                try {
+                    // Sunucuya giriş isteği gönderme
+                    const response = await fetch("http://localhost:5500/login", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({ usernameOrEmail, password }) // JSON formatında veri gönderme
+                    });
+
+                    // Sunucudan gelen yanıtı işleme
+                    const data = await response.json();
+                    alert(data.message); // Kullanıcıya mesaj gösterme
+
+                    if (data.success) {
+                        // Giriş başarılıysa anasayfaya yönlendirme
+                        window.location.href = "index.html";
+                    }
+                } catch (error) {
+                    alert("Sunucuya bağlanılamadı: " + error.message);
+                }
+            });
+        });
+
+        
+    </script>
+
+</body>
+</html>

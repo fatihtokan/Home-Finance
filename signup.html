@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="image/hmlogo.png">
+    <title>Üye Ol - HomeFinance</title>
+
+    <!-- Google Fonts ile Work Sans fontunu ekler -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <!-- Harici CSS dosyasını bağlar -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Üye olma formunu içeren ana div -->
+    <div class="login">
+        
+        <!-- Anasayfaya dönmek için kullanılan logo butonu -->
+        <button type="button" style="background-color: transparent; border: 0px;">
+            <a href="login.html">
+                <img src="image/hmlogo_1.png" alt="HomeFinance Logo" width="400px">     
+            </a>
+        </button>
+
+
+        <!-- Kullanıcı kayıt formu -->
+        <form id="signupForm">
+            <!-- Kullanıcı adı giriş alanı -->
+            <input type="text" id="username" placeholder="Kullanıcı Adı" required>
+
+            <!-- E-posta giriş alanı -->
+            <input type="email" id="email" placeholder="E-mail" required>
+
+            <!-- Şifre giriş alanı -->
+            <input type="password" id="password" placeholder="Parola" required>
+
+            <!-- Kayıt olma butonu -->
+            <button type="submit" class="button-l">Kayıt Ol</button>
+
+            <!-- Giriş yapma sayfasına yönlendiren buton -->
+            <a href="login.html">
+                <button type="button" class="button-l">Giriş Yap</button>
+            </a>
+        </form>
+    </div>
+
+    <script>
+        // Sayfa yüklendiğinde çalışacak script
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // Kayıt formunu seçer
+            const form = document.getElementById("signupForm");
+
+            // Formun gönderilmesini dinler
+            form.addEventListener("submit", async function(event) {
+                event.preventDefault(); // Sayfanın yeniden yüklenmesini engeller
+
+                // Kullanıcının girdiği bilgileri alır ve gereksiz boşlukları temizler
+                const username = document.getElementById("username").value.trim();
+                const email = document.getElementById("email").value.trim();
+                const password = document.getElementById("password").value.trim();
+
+                try {
+                    // Sunucuya kayıt verilerini göndermek için fetch API kullanılır
+                    const response = await fetch("http://localhost:5500/signup", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({ username, email, password }) // Kullanıcı bilgileri JSON formatında gönderilir
+                    });
+
+                    // Sunucudan gelen yanıt JSON formatında okunur
+                    const data = await response.json();
+                    alert(data.message); // Kullanıcıya bilgilendirme mesajı gösterilir
+
+                    // Eğer kayıt başarılıysa, giriş sayfasına yönlendirilir
+                    if (data.success) {
+                        window.location.href = "login.html";
+                    }
+
+                } catch (error) {
+                    // Hata durumunda kullanıcıya mesaj gösterilir
+                    alert("Sunucuya bağlanılamadı: " + error.message);
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

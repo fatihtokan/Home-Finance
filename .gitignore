@@ -1,0 +1,12 @@
+# Bagimliliklar
+node_modules/
+
+# Ortam degiskenleri - sifre ve gizli anahtar iceriyor, asla paylasilmamali
+.env
+
+# Veritabani yedekleri
+*.bak
+
+# Isletim sistemi / editor dosyalari
+.DS_Store
+.vscode/

@@ -1,0 +1,154 @@
+<!-- HTML Belgesinin Türünü Belirler -->
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <!-- Karakter Setini ve Görüntüleme Ayarlarını Belirler -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Google Fonts Bağlantıları -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Özel CSS Dosyası -->
+    <link rel="stylesheet" href="index-style.css">
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="icon" type="image/png" href="image/hmlogo.png">
+    <title>Gelir/Gider Ekle - HomeFinance</title>
+</head>
+<body>  
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #1A5276;">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">
+        <img src="image/hmlogo_1.png" alt="HomeFinance Logo" style="height: 75px;">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarToggleExternalContent" aria-controls="navbarToggleExternalContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarToggleExternalContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">ANA SAYFA</a></li>
+          <li class="nav-item active"><a class="nav-link" href="gg.html">GELİR/GİDER</a></li>
+          <li class="nav-item"><a class="nav-link" href="rapor.html">RAPORLAR</a></li>
+          <li class="nav-item"><a class="nav-link" href="settings.html">AYARLAR</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+
+<!-- GELİR/GİDER FORM KART -->
+<div class="card" style="width: 40%; margin: 30px auto; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+    <div class="card-header text-center" style="background-color: #1A5276; color: white;">
+        Gelir / Gider Ekle
+    </div>
+    <div class="card-body">
+        <form id="transactionForm">
+            <div class="mb-3">
+                <label for="type" class="form-label">Tür</label>
+                <select class="form-select" id="type" required>
+                    <option value="Gelir">Gelir</option>
+                    <option value="Gider">Gider</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="category" class="form-label">Kategori</label>
+                <select class="form-select" id="category" required>
+                    <option value="Maaş">Maaş</option>
+                    <option value="Ek Gelir">Ek Gelir</option>
+                    <option value="Kira">Kira</option>
+                    <option value="Fatura">Fatura</option>
+                    <option value="Market">Market</option>
+                    <option value="Ulaşım">Ulaşım</option>
+                    <option value="Eğlence">Eğlence</option>
+                    <option value="Sağlık">Sağlık</option>
+                    <option value="Diğer">Diğer</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="amount" class="form-label">Tutar</label>
+                <input type="number" class="form-control" id="amount" placeholder="Tutar giriniz" required>
+            </div>
+            <div class="mb-3">
+                <label for="description" class="form-label">Açıklama</label>
+                <input type="text" class="form-control" id="description" placeholder="Açıklama">
+            </div>
+            <div class="mb-3">
+                <label for="date" class="form-label">Tarih</label>
+                <input type="date" class="form-control" id="date" placeholder="Tarih">
+            </div>
+            <button type="submit" id="saveBtn" class="btn btn-primary w-100">Kaydet</button>
+        </form>
+    </div>
+</div>
+
+<footer class="footer mt-5 py-3 text-center"> <div class="container"> <p class="mb-0">&copy; <span id="copyYear">2025</span> HomeFinance. Tüm hakları saklıdır.</p> </div> </footer>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Form gönderimi
+    const form = document.getElementById('transactionForm');
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+    
+        const data = {
+            type: document.getElementById('type').value,
+            category: document.getElementById('category').value,
+            amount: document.getElementById('amount').value,
+            description: document.getElementById('description').value,
+            date: document.getElementById('date').value
+        };
+
+        // Çift tıklama / çift kayıt önlemi: buton isteğin süresince pasif hale gelir
+        const saveBtn = document.getElementById('saveBtn');
+        saveBtn.disabled = true;
+        const originalText = saveBtn.textContent;
+        saveBtn.textContent = 'Kaydediliyor...';
+
+        fetch('http://localhost:5500/api/addTransaction', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        })
+        .then(response => response.json())
+        .then(result => {
+            if (result.success) {
+                alert('Başarıyla eklendi!');
+                form.reset();
+            } else {
+                alert('Hata: ' + result.message);
+            }
+        })
+        .catch(error => {
+            console.error('Hata:', error);
+        })
+        .finally(() => {
+            saveBtn.disabled = false;
+            saveBtn.textContent = originalText;
+        });
+    });
+    </script>
+      <script>
+    // Ayarlar sayfasında seçilen temayı bu sayfada da uygular.
+    // Bu sayfada tema değiştirme kontrolü (switch) olmadığı için sadece uyguluyoruz.
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+
+  // Footer'daki telif yılını otomatik güncel tutar
+  const copyYearEl = document.getElementById('copyYear');
+  if (copyYearEl) copyYearEl.textContent = new Date().getFullYear();
+  </script>
+    
+
+</body>

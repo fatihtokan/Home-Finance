@@ -1,0 +1,257 @@
+/* Genel yapı */
+body {
+    font-family: "Work Sans", sans-serif;
+    background-color: #E8F6F3;
+    color: #1A5276;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #1A5276 !important;
+}
+
+.navbar-brand img {
+    height: 75px;
+}
+
+.navbar-nav {
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+    font-weight: 300;
+}
+
+.nav-link {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 5px;
+    color: #FFFFFF !important;
+    transition: color 0.3s ease-in-out;
+}
+
+.nav-link-money{
+    text-align: center;
+    text-decoration:none;
+    font-size: 20px;
+    color: white;
+    align-items: center;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 0%;
+    background-color: #28B463;
+    transition: width 0.3s ease-in-out;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Aktif sayfanın menü çizgisi her zaman görünür kalır (sadece hover'da değil) */
+.nav-item.active .nav-link::after {
+    width: 100%;
+}
+
+/* Gelir / Gider vurgu renkleri */
+.amount-income {
+    color: #1E8449;
+    font-weight: 600;
+}
+
+.amount-expense {
+    color: #C0392B;
+    font-weight: 600;
+}
+
+/* Boş liste / boş tablo durumu */
+.empty-state {
+    text-align: center;
+    color: #8a97a3;
+    font-style: italic;
+    padding: 16px 0;
+}
+
+/* Kartlar */
+.card {
+    border: none;
+    border-radius: 12px;
+    background-color: #FFFFFF;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.card-header {
+    background-color: #1A5276;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.card-title {
+    text-align: center;
+    color: #1A5276;
+}
+
+.card-text-gg {
+    text-align: center;
+    font-size: 40px;
+    font-weight: bold;
+    color: #1A5276;
+}
+
+/* Butonlar */
+.btn-primary {
+    background-color: #28B463;
+    border-color: #28B463;
+    color: #FFFFFF;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #148F77;
+    border-color: #148F77;
+}
+
+.btn-warning {
+    background-color: #f39c12;
+    border-color: #e67e22;
+    color: #FFFFFF;
+}
+
+.btn-danger {
+    background-color: #c0392b;
+    border-color: #922b21;
+    color: #FFFFFF;
+}
+
+/* Liste */
+.list-group-item {
+    background-color: #f8f9fa;
+    border: 1px solid #D5DBDB;
+}
+
+/* Tablo */
+.table {
+    background-color: #FFFFFF;
+    border: 1px solid #D5DBDB;
+}
+
+.table th {
+    background-color: #1A5276;
+    color: #FFFFFF;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+/* Responsive ayarlar */
+@media (max-width: 768px) {
+    .navbar-nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .navbar-nav .nav-link {
+        margin-bottom: 10px;
+    }
+}
+
+/* Footer - tek tanım, en dibe yapışması için margin-top: auto burada */
+.footer {
+    background-color: #1A5276;
+    color: #ffffff;
+    font-size: 14px;
+    margin-top: auto;
+}
+
+/* DARK THEME */
+:root {
+    --bg-color: #E8F6F3;
+    --text-color: #2C3E50;
+    --card-bg: #f8f9fa;
+    --nav-bg: #1A5276;
+    --btn-bg: #0d6efd;
+    --btn-text: #ffffff;
+    --border-color: #dee2e6;
+    --link-hover: #0d6efd;
+}
+
+[data-theme="dark"] {
+    --bg-color: #121212;
+    --text-color: #E0E0E0;
+    --card-bg: #1E1E1E;
+    --nav-bg: #1A1A1A;
+    --btn-bg: #0D6EFD;
+    --btn-text: #ffffff;
+    --border-color: #2A2A2A;
+    --link-hover: #64B5F6;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+.card {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+input,
+select,
+textarea {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+.navbar {
+    background-color: var(--nav-bg) !important;
+    color: var(--text-color);
+}
+
+.navbar a,
+.nav-link {
+    color: var(--text-color) !important;
+}
+
+.btn-primary {
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #0B5ED7;
+}
+
+footer {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border-top: 1px solid var(--border-color);
+}
+
+a:hover {
+    color: var(--link-hover);
+}
+
+/* Koyu temada gelir/gider renkleri biraz daha canlı olsun (kontrast için) */
+[data-theme="dark"] .amount-income {
+    color: #4CD37B;
+}
+
+[data-theme="dark"] .amount-expense {
+    color: #F16A5F;
+}

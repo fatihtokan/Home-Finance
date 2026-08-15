@@ -1,0 +1,338 @@
+<!-- HTML Belgesinin Türünü Belirler -->
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <!-- Karakter Setini ve Görüntüleme Ayarlarını Belirler -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Fonts Bağlantıları -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Özel CSS Dosyası -->
+    <link rel="stylesheet" href="http://127.0.0.1:5500/index-style.css">
+
+    <!-- Chart.js Kütüphanesi -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="icon" type="image/png" href="image/hmlogo.png">
+    <title>Raporlar - HomeFinance</title>
+</head>
+<body>
+
+<!-- NAVBAR - Üst menü -->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #1A5276;">
+    <div class="container-fluid">
+        <!-- Logo -->
+        <a class="navbar-brand" href="index.html">
+            <img src="image/hmlogo_1.png" alt="HomeFinance Logo" style="height: 75px;">
+        </a>
+
+        <!-- Mobil menü butonu -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarToggleExternalContent" aria-controls="navbarToggleExternalContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Menü öğeleri -->
+        <div class="collapse navbar-collapse" id="navbarToggleExternalContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="index.html">ANA SAYFA</a></li>
+                <li class="nav-item"><a class="nav-link" href="gg.html">GELİR/GİDER</a></li>
+                <li class="nav-item active"><a class="nav-link" href="rapor.html">RAPORLAR</a></li>
+                <li class="nav-item"><a class="nav-link" href="settings.html">AYARLAR</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Sayfa İçeriği -->
+<div class="container">
+    <!-- Filtreleme Kartı -->
+    <div class="card" style="margin-top: 50px;">
+        <div class="card-body">
+            <h5 class="card-title">Filtreleme</h5>
+            <!-- Filtreleme Formu -->
+            <form id="raporForm" class="row g-3">
+                <!-- Başlangıç Tarihi -->
+                <div class="col-md-4">
+                    <label for="startDate" class="form-label">Başlangıç Tarihi</label>
+                    <input type="date" class="form-control" id="startDate" name="startDate">
+                </div>
+
+                <!-- Bitiş Tarihi -->
+                <div class="col-md-4">
+                    <label for="endDate" class="form-label">Bitiş Tarihi</label>
+                    <input type="date" class="form-control" id="endDate" name="endDate">
+                </div>
+
+                <!-- Kategori Seçimi -->
+                <div class="col-md-4">
+                    <label for="category" class="form-label">Kategori</label>
+                    <select class="form-select" id="category" name="category">
+                        <option value="">Tümü</option>
+                        <option value="Maaş">Maaş</option>
+                        <option value="Fatura">Fatura</option>
+                        <option value="Market">Market</option>
+                        <option value="Ulaşım">Ulaşım</option>
+                        <option value="Eğlence">Eğlence</option>
+                        <option value="Diğer">Diğer</option>
+                    </select>
+                </div>
+
+                <!-- Tür Seçimi -->
+                <div class="col-md-4">
+                    <label for="type" class="form-label">Tür</label>
+                    <select class="form-select" id="type" name="type">
+                        <option value="">Tümü</option>
+                        <option value="Gelir">Gelir</option>
+                        <option value="Gider">Gider</option>    
+                    </select>
+                </div>
+
+                <!-- Ara Butonu -->
+                <div class="col-md-12 text-end">
+                    <button type="submit" class="btn btn-primary">Ara</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sonuçlar Tablosu Kartı -->
+    <div class="card" style="margin-top: 50px;">
+        <div class="card-body">
+            <h5 class="card-title">Sonuçlar</h5>
+            <div class="table-responsive">
+                <!-- Rapor Tablosu -->
+                <table class="table table-bordered" id="reportTable">
+                    <thead>
+                        <tr>
+                            <th>Tarih</th>
+                            <th>Tür</th>
+                            <th>Kategori</th>
+                            <th>Açıklama</th>
+                            <th>Tutar</th>
+                            <th>İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody id="raporSonuclari">
+                        <!-- JavaScript ile doldurulacak -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Düzenleme Modalı -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <!-- Düzenleme Formu -->
+        <form id="editForm" class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editModalLabel">Kayıt Düzenle</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Form Alanları -->
+                <input type="hidden" id="editId" name="id">
+
+                <div class="mb-3">
+                    <label for="editDate" class="form-label">Tarih</label>
+                    <input type="date" class="form-control" id="editDate" name="date" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="editType" class="form-label">Tür</label>
+                    <select class="form-select" id="editType" name="type" required>
+                        <option value="Gelir">Gelir</option>
+                        <option value="Gider">Gider</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="editCategory" class="form-label">Kategori</label>
+                    <select class="form-select" id="editCategory" name="category" required>
+                        <option value="Maaş">Maaş</option>
+                        <option value="Ek Gelir">Ek Gelir</option>
+                        <option value="Kira">Kira</option>
+                        <option value="Fatura">Fatura</option>
+                        <option value="Market">Market</option>
+                        <option value="Ulaşım">Ulaşım</option>
+                        <option value="Eğlence">Eğlence</option>
+                        <option value="Sağlık">Sağlık</option>
+                        <option value="Diğer">Diğer</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="editDescription" class="form-label">Açıklama</label>
+                    <input type="text" class="form-control" id="editDescription" name="description" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="editAmount" class="form-label">Tutar</label>
+                    <input type="number" step="0.01" class="form-control" id="editAmount" name="amount" required>
+                </div>
+            </div>
+
+            <!-- Modal Butonları -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                <button type="submit" class="btn btn-primary">Kaydet</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer mt-5 py-3 text-center">
+    <div class="container">
+        <p class="mb-0">&copy; <span id="copyYear">2025</span> HomeFinance. Tüm hakları saklıdır.</p>
+    </div>
+</footer>
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js" integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO" crossorigin="anonymous"></script>
+
+
+<script>
+    // Ayarlar sayfasında seçilen temayı bu sayfada da uygular.
+    // Bu sayfada tema değiştirme kontrolü (switch) olmadığı için sadece uyguluyoruz.
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+
+  // Footer'daki telif yılını otomatik güncel tutar
+  const copyYearEl = document.getElementById('copyYear');
+  if (copyYearEl) copyYearEl.textContent = new Date().getFullYear();
+  </script>
+
+<!-- Filtreleme Formu Submit Olayı -->
+<script>
+document.getElementById("raporForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    // Filtreleme değerlerini al
+    const category = document.getElementById("category").value;
+    const type = document.getElementById("type").value;
+    const startDate = document.getElementById("startDate").value;
+    const endDate = document.getElementById("endDate").value;
+
+    // Sunucuya istek gönder
+    fetch("http://localhost:5500/api/getReport", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ category, type, startDate, endDate })
+    })
+    .then(res => res.json())
+    .then(data => {
+        const tbody = document.getElementById("raporSonuclari");
+        tbody.innerHTML = "";
+
+        // Gelen veri dizisini tabloya yerleştir
+        if (!Array.isArray(data)) {
+            console.error("Beklenen dizi değil:", data);
+            return;
+        }
+
+        data.forEach(item => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td>${new Date(item.date).toLocaleDateString()}</td>
+                <td>${item.type}</td>
+                <td>${item.category}</td>
+                <td>${item.description}</td>
+                <td>${item.amount} TL</td>
+                <td>
+                    <button class="btn btn-success btn-sm" onclick="editEntry(${item.id})">Düzenle</button>
+                    <button class="btn btn-danger btn-sm" onclick="deleteEntry(${item.id})">Sil</button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+    })
+    .catch(err => console.error("Veri çekme hatası:", err));
+});
+
+// Kayıt Silme Fonksiyonu
+function deleteEntry(id) {
+    if (!confirm("Bu kaydı silmek istediğine emin misin?")) return;
+
+    fetch(`http://localhost:5500/api/deleteTransaction/${id}`, {
+        method: "DELETE"
+    })
+    .then(res => {
+        if (res.ok) {
+            alert("Kayıt silindi");
+            document.getElementById("raporForm").dispatchEvent(new Event("submit"));
+        } else {
+            alert("Silme işlemi başarısız");
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        alert("Sunucu hatası oluştu");
+    });
+}
+
+// Bootstrap modal örneği oluştur
+const editModal = new bootstrap.Modal(document.getElementById('editModal'));
+
+// Düzenleme Modalı Açılırken Veriyi Getirme
+function editEntry(id) {
+    fetch(`http://localhost:5500/api/getTransaction/${id}`)
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("editId").value = data.id;
+            document.getElementById("editDate").value = data.date.slice(0,10);
+            document.getElementById("editType").value = data.type;
+            document.getElementById("editCategory").value = data.category;
+            document.getElementById("editDescription").value = data.description;
+            document.getElementById("editAmount").value = data.amount;
+
+            editModal.show();
+        })
+        .catch(err => {
+            alert("Veri alınamadı");
+            console.error(err);
+        });
+}
+
+// Düzenleme Formu Submit
+document.getElementById("editForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const id = document.getElementById("editId").value;
+    const date = document.getElementById("editDate").value;
+    const type = document.getElementById("editType").value;
+    const category = document.getElementById("editCategory").value;
+    const description = document.getElementById("editDescription").value;
+    const amount = parseFloat(document.getElementById("editAmount").value);
+
+    fetch(`http://localhost:5500/api/updateTransaction/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ date, type, category, description, amount })
+    })
+    .then(res => {
+        if (res.ok) {
+            alert("Kayıt güncellendi");
+            editModal.hide();
+            document.getElementById("raporForm").dispatchEvent(new Event("submit"));
+        } else {
+            alert("Güncelleme başarısız");
+        }
+    })
+    .catch(err => {
+        alert("Sunucu hatası oluştu");
+        console.error(err);
+    });
+});
+</script>
+
+
+</body>
+</html>
